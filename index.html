@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>건강 백과사전</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 15px;
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4a90e2, #357abd);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+
+        #mainMenu {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            padding: 30px;
+            background: #f8f9fa;
+        }
+
+        .menu-btn {
+            background: white;
+            border: 4px solid #4a90e2;
+            border-radius: 15px;
+            padding: 40px 20px;
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #4a90e2;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .menu-btn:active {
+            background: #4a90e2;
+            color: white;
+            transform: scale(0.95);
+        }
+
+        .content-page {
+            display: none;
+            padding: 30px;
+        }
+
+        .content-page.active {
+            display: block;
+        }
+
+        .back-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 30px;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 25px;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .back-btn:active {
+            transform: scale(0.98);
+        }
+
+        h2 {
+            color: #4a90e2;
+            font-size: 2em;
+            margin: 25px 0;
+            border-bottom: 4px solid #4a90e2;
+            padding-bottom: 15px;
+        }
+
+        h3 {
+            color: #357abd;
+            font-size: 1.5em;
+            margin: 20px 0 15px 0;
+        }
+
+        .card {
+            background: #f8f9fa;
+            border-left: 6px solid #4a90e2;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .important {
+            background: #fff3cd;
+            border-left: 6px solid #ff6b6b;
+            border-radius: 12px;
+            padding: 22px;
+            margin: 20px 0;
+            font-weight: 600;
+        }
+
+        .tip {
+            background: #d1ecf1;
+            border-left: 6px solid #17a2b8;
+            border-radius: 12px;
+            padding: 22px;
+            margin: 20px 0;
+        }
+
+        ul,
+        ol {
+            margin: 15px 0 15px 30px;
+        }
+
+        li {
+            margin-bottom: 12px;
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+
+        strong {
+            color: #357abd;
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 35px;
+            text-align: center;
+            color: #666;
+            line-height: 2;
+            font-size: 1.05em;
+        }
+
+        @media (max-width: 600px) {
+            #mainMenu {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💙 건강 백과사전</h1>
+            <p style="font-size: 1.1em;">사랑하는 가족을 위한 건강 가이드</p>
+        </div>
+
+        <div id="mainMenu">
+            <button class="menu-btn" onclick="showPage(1)">🍚<br><br>영양식<br>레시피</button>
+            <button class="menu-btn" onclick="showPage(2)">💊<br><br>위절제<br>관리</button>
+            <button class="menu-btn" onclick="showPage(3)">🧠<br><br>치매<br>예방</button>
+            <button class="menu-btn" onclick="showPage(4)">😊<br><br>정신<br>건강</button>
+            <button class="menu-btn" onclick="showPage(5)">🏃<br><br>운동<br>방법</button>
+            <button class="menu-btn" onclick="showPage(6)">👵<br><br>요양<br>케어</button>
+        </div>
+
+        <!-- 페이지 1: 영양식 -->
+        <div id="page1" class="content-page">
+            <button class="back-btn" onclick="goBack()">⬅ 메인 메뉴로</button>
+            <h2>🍚 노약자 영양식 레시피</h2>
+
+            <div class="important">
+                <strong>⚠️ 위 전절제 환자 핵심 원칙</strong><br><br>
+                • 하루 6~8번 소량씩<br>
+                • 30회 이상 천천히 씹기<br>
+                • 부드럽게 조리하기<br>
+                • 식사 30분 후에 물 마시기
+            </div>
+
+            <div class="card">
+                <h3>🥣 아침 영양죽</h3>
+                <strong>재료:</strong><br>
+                쌀(불린 것) 1/2컵, 닭가슴살 50g, 애호박 30g, 당근 20g, 참기름 1작은술<br><br>
+
+                <strong>조리법:</strong><br>
+                1. 쌀 30분 이상 불리기<br>
+                2. 닭가슴살 삶아서 잘게 찢기<br>
+                3. 야채 아주 작게 다지기<br>
+                4. 참기름에 쌀, 야채 볶기<br>
+                5. 물 4컵 넣고 약불 40분<br>
+                6. 닭고기 넣고 5분 더<br><br>
+
+                <div class="tip">
+                    💡 <strong>팁:</strong> 미지근하게 식혀서 / 작은 그릇 1/3만 / 30분 후 두유 한 잔
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🍳 점심 계란찜</h3>
+                <strong>재료:</strong> 계란 2개, 연두부 100g, 당근 30g<br><br>
+                <strong>조리법:</strong><br>
+                1. 두부 으깨기<br>
+                2. 계란 풀어서 두부, 야채 섞기<br>
+                3. 찜기에 15분<br>
+                4. 참기름 뿌리기
+            </div>
+
+            <div class="card">
+                <h3>🥤 간식 시간표</h3>
+                <strong>오전 10시:</strong> 바나나 반개 + 두유<br>
+                <strong>오후 3시:</strong> 삶은 달걀 + 요거트<br>
+                <strong>저녁 8시:</strong> 단호박죽<br>
+                <strong>자기 전:</strong> 따뜻한 우유
+            </div>
+        </div>
+
+        <!-- 페이지 2: 위절제 -->
+        <div id="page2" class="content-page">
+            <button class="back-btn" onclick="goBack()">⬅ 메인 메뉴로</button>
+            <h2>💊 위 전절제 후 관리</h2>
+
+            <div class="important">
+                <strong>⚠️ 17년 경험자의 지혜</strong><br><br>
+                위가 없어도 건강하게 살 수 있습니다!<br>
+                올바른 식습관과 관리가 핵심입니다.
+            </div>
+
+            <div class="card">
+                <h3>🚨 덤핑 증후군 예방</h3>
+                <strong>증상:</strong> 식후 어지러움, 식은땀, 심장 두근거림<br><br>
+                <strong>예방법:</strong>
+                <ul>
+                    <li>단음식, 액체 음식 피하기</li>
+                    <li>식사 중 물 마시지 않기</li>
+                    <li>식후 30분간 휴식</li>
+                    <li>천천히 씹기 (30회 이상)</li>
+                </ul>
+
+                <div class="tip">
+                    <strong>덤핑 올 때:</strong><br>
+                    1. 즉시 눕기<br>
+                    2. 머리 낮게<br>
+                    3. 깊은 호흡<br>
+                    4. 15분 휴식<br>
+                    5. 사탕 1개 천천히
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>💊 필수 영양제</h3>
+                <strong>아침 식후:</strong><br>
+                • 비타민 B12 (월 1회 주사)<br>
+                • 종합비타민<br>
+                • 칼슘 + 비타민 D<br><br>
+
+                <strong>저녁 식후:</strong><br>
+                • 철분제<br>
+                • 소화효소제
+            </div>
+
+            <div class="card">
+                <h3>📅 정기 검진</h3>
+                • <strong>3개월마다:</strong> 혈액검사<br>
+                • <strong>6개월마다:</strong> 내시경<br>
+                • <strong>1년마다:</strong> CT, 골밀도
+            </div>
+        </div>
+
+        <!-- 페이지 3: 치매예방 -->
+        <div id="page3" class="content-page">
+            <button class="back-btn" onclick="goBack()">⬅ 메인 메뉴로</button>
+            <h2>🧠 치매 예방 & 관리</h2>
+
+            <div class="tip">
+                <strong>💝 95세 장모님께 드리는 선물</strong><br>
+                초기 치매는 적극적 관리로 진행을 늦출 수 있습니다!
+            </div>
+
+            <div class="card">
+                <h3>⏰ 하루 일과표</h3>
+                <strong>오전 8시:</strong> 아침식사, TV 뉴스<br>
+                <strong>오전 9시:</strong> 신문 읽기, 사진 보기<br>
+                <strong>오전 10시:</strong> 산책 10분<br>
+                <strong>오전 11시:</strong> 손 운동, 그림 그리기
+            </div>
+
+            <div class="card">
+                <h3>🎨 두뇌 게임 (매일 30분)</h3>
+                <strong>1. 기억력:</strong><br>
+                • 아침에 본 물건 5개 저녁에 맞추기<br>
+                • 손주 이름, 생일 기억하기<br><br>
+
+                <strong>2. 손 운동:</strong><br>
+                • 콩 100개 옮기기 (젓가락)<br>
+                • 종이접기<br>
+                • 색칠하기<br><br>
+
+                <strong>3. 계산:</strong><br>
+                • 1부터 30까지 거꾸로<br>
+                • 간단한 덧셈<br>
+                • 물건 개수 세기
+            </div>
+
+            <div class="tip">
+                <h3>🥗 치매 예방 음식</h3>
+                • <strong>등푸른 생선:</strong> 주 3회<br>
+                • <strong>견과류:</strong> 호두 3개, 아몬드 5개 (매일)<br>
+                • <strong>녹황색 채소:</strong> 당근, 시금치<br>
+                • <strong>베리류:</strong> 블루베리, 딸기<br>
+                • <strong>올리브유:</strong> 하루 1큰술
+            </div>
+        </div>
+
+        <!-- 페이지 4: 정신건강 -->
+        <div id="page4" class="content-page">
+            <button class="back-btn" onclick="goBack()">⬅ 메인 메뉴로</button>
+            <h2>😊 정신건강 & 마음 돌봄</h2>
+
+            <div class="important">
+                <strong>💙 가장 중요한 것</strong><br><br>
+                사랑하는 사람들과 함께하는 시간입니다.<br>
+                외로움이 가장 큰 적입니다.
+            </div>
+
+            <div class="card">
+                <h3>🌞 우울증 예방</h3>
+                <strong>아침 햇빛 (필수!):</strong><br>
+                • 오전 9~10시에 30분<br>
+                • 창가에 앉아도 OK<br>
+                • 비타민 D 생성<br><br>
+
+                <strong>사회 활동 (주 3회):</strong><br>
+                • 경로당: 친구들과 담소<br>
+                • 복지관: 노래교실, 체조교실<br>
+                • 동네 모임: 취미 활동<br>
+                • 가족 모임: 주말 손주들과
+            </div>
+
+            <div class="tip">
+                <h3>📞 전화 통화 습관</h3>
+                <strong>오전 10시:</strong> 자녀와 통화 (5분)<br>
+                <strong>오후 3시:</strong> 친구와 통화 (10분)<br>
+                <strong>저녁 7시:</strong> 손주들과 영상통화
+            </div>
+
+            <div class="card">
+                <h3>💝 감사 일기</h3>
+                매일 저녁 잠들기 전<br>
+                오늘 감사한 일 3가지 생각하기<br><br>
+
+                <strong>예시:</strong><br>
+                1. 맛있는 식사 감사<br>
+                2. 딸 전화 감사<br>
+                3. 좋은 날씨 감사
+            </div>
+        </div>
+
+        <!-- 페이지 5: 운동 -->
+        <div id="page5" class="content-page">
+            <button class="back-btn" onclick="goBack()">⬅ 메인 메뉴로</button>
+            <h2>🏃 안전한 운동법</h2>
+
+            <div class="important">
+                <strong>⚠️ 운동 전 주의</strong><br><br>
+                • 식후 1시간 뒤<br>
+                • 혈압 체크<br>
+                • 어지러우면 중단<br>
+                • 물 준비
+            </div>
+
+            <div class="card">
+                <h3>🪑 앉아서 체조 (매일 10분)</h3>
+                <strong>1. 목 운동 (10회):</strong><br>
+                고개 끄덕이기, 좌우 돌리기<br><br>
+
+                <strong>2. 어깨 운동 (10회):</strong><br>
+                어깨 으쓱, 팔 돌리기<br><br>
+
+                <strong>3. 팔 운동 (10회):</strong><br>
+                팔 펴고 접기, 손목 돌리기<br><br>
+
+                <strong>4. 다리 운동 (10회):</strong><br>
+                발목 돌리기, 무릎 펴기
+            </div>
+
+            <div class="tip">
+                <h3>🚶 걷기 운동</h3>
+                <strong>하루 2회, 각 15분:</strong><br><br>
+                <strong>오전 10시:</strong> 집 앞 평지, 지팡이 OK<br>
+                <strong>오후 4시:</strong> 가족과 함께, 대화하며
+            </div>
+
+            <div class="card">
+                <h3>🤲 손 운동 (치매 예방)</h3>
+                1. 주먹 쥐었다 펴기 - 20회<br>
+                2. 손가락 하나씩 접기 - 각 5회<br>
+                3. 엄지와 손가락 닿기 - 10회<br>
+                4. 손바닥 비비기 - 30초<br>
+                5. 공 주물럭거리기 - 5분
+            </div>
+        </div>
+
+        <!-- 페이지 6: 요양 -->
+        <div id="page6" class="content-page">
+            <button class="back-btn" onclick="goBack()">⬅ 메인 메뉴로</button>
+            <h2>👵 요양보호 실전 가이드</h2>
+
+            <div class="tip">
+                <strong>💙 요양보호사 자격을 가진 당신이<br>
+                    가장 소중한 사람을 돌보는 방법</strong>
+            </div>
+
+            <div class="card">
+                <h3>📋 하루 체크리스트</h3>
+
+                <strong>아침 (7:00-9:00):</strong><br>
+                ☐ 혈압 측정<br>
+                ☐ 약 챙기기<br>
+                ☐ 세수, 양치<br>
+                ☐ 아침 식사<br><br>
+
+                <strong>오전 (9:00-12:00):</strong><br>
+                ☐ 산책 또는 햇빛<br>
+                ☐ 두뇌 활동<br>
+                ☐ 간식 + 수분<br><br>
+
+                <strong>오후 (12:00-18:00):</strong><br>
+                ☐ 점심 식사<br>
+                ☐ 약 복용<br>
+                ☐ 낮잠 (30분)<br>
+                ☐ 사회 활동<br><br>
+
+                <strong>저녁 (18:00-21:00):</strong><br>
+                ☐ 저녁 식사<br>
+                ☐ 약 복용<br>
+                ☐ 목욕<br>
+                ☐ 잠자리 준비
+            </div>
+
+            <div class="important">
+                <h3>🚨 즉시 병원 가야 할 증상</h3>
+                • 말이 어눌해짐<br>
+                • 팔다리 힘 없음<br>
+                • 심한 두통<br>
+                • 가슴 통증<br>
+                • 호흡 곤란<br>
+                • 38도 이상 고열<br>
+                • 의식 흐려짐
+            </div>
+
+            <div class="tip">
+                <h3>💊 약 관리</h3>
+                1. 일주일 약통 구매<br>
+                2. 매주 일요일 정리<br>
+                3. 아침/점심/저녁 구분<br>
+                4. 복용 후 확인<br>
+                5. 미리 처방받기
+            </div>
+
+            <div class="card">
+                <h3>💝 마음가짐</h3>
+                <strong>1. 인내심:</strong> 같은 말씀 10번 하셔도 처음처럼<br>
+                <strong>2. 존중:</strong> 어른이십니다<br>
+                <strong>3. 애정 표현:</strong> "사랑해요" 자주 말씀드리기<br>
+                <strong>4. 자존감:</strong> "같이 해요"<br>
+                <strong>5. 나 자신:</strong> 하루 30분 나만의 시간
+            </div>
+        </div>
+
+        <!-- 푸터 -->
+        <div class="footer">
+            <p style="color: #ff6b6b; font-size: 2em;">💙 💙 💙</p>
+            <p><strong style="font-size: 1.3em;">건강한 100세를 향하여</strong></p>
+            <br>
+            <p>이 백과사전은 17년간의 경험과<br>
+                요양보호사, 조리사 자격의 전문성,<br>
+                그리고 무엇보다 사랑으로 만들어졌습니다.</p>
+            <br>
+            <p><strong style="font-size: 1.2em;">김옥분님께</strong><br>
+                25년간 신세계 백화점에서 수고하시며<br>
+                가정을 지켜주신 당신의 사랑에 감사합니다.</p>
+            <br>
+            <p><strong style="font-size: 1.2em;">95세 장모님께</strong><br>
+                이제 제가 은혜를 갚을 차례입니다.<br>
+                건강하시고 행복하세요.</p>
+            <br>
+            <p style="color: #4a90e2; font-weight: 700; font-size: 1.2em; font-style: italic;">
+                "가장 큰 영광은<br>
+                한 번도 넘어지지 않는 것이 아니라<br>
+                넘어질 때마다 다시 일어서는 데 있다"<br>
+                - 넬슨 만델라 -
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function showPage(n) {
+            document.getElementById('mainMenu').style.display = 'none';
+            var pages = document.querySelectorAll('.content-page');
+            for (var i = 0; i < pages.length; i++) {
+                pages[i].classList.remove('active');
+            }
+            document.getElementById('page' + n).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function goBack() {
+            var pages = document.querySelectorAll('.content-page');
+            for (var i = 0; i < pages.length; i++) {
+                pages[i].classList.remove('active');
+            }
+            document.getElementById('mainMenu').style.display = 'grid';
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+
+</html>
